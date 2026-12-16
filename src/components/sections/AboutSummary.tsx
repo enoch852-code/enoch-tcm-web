@@ -4,60 +4,80 @@ import { MediaPlaceholder } from '@/components/ui/MediaPlaceholder';
 import { practitioner } from '@/content/practitioner';
 
 export function AboutSummary() {
+  const hasPortrait = practitioner.heroPortrait.status === 'ready';
+
   return (
     <section
       aria-labelledby="about-summary-heading"
       className="border-y border-border bg-rice py-16 md:py-20"
     >
       <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
-        {/* 左右對稱兩欄等高 */}
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-14">
-          <div className="lg:col-span-5">
-            <MediaPlaceholder
-              asset={practitioner.heroPortrait}
-              tone="stone"
-              className="h-full min-h-[340px]"
-            />
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          {/* 左邊相位：未有真人相前以細面積排版名牌代替大米色空框 */}
+          <div className="lg:col-span-4">
+            {hasPortrait ? (
+              <MediaPlaceholder
+                asset={practitioner.heroPortrait}
+                className="mx-auto max-w-[320px] lg:max-w-none"
+              />
+            ) : (
+              <div className="mx-auto max-w-[290px] border-t-2 border-t-goji bg-canvas px-7 py-8 shadow-[0_8px_28px_-16px_rgba(33,25,22,0.12)] lg:mx-0">
+                <p className="text-[10.5px] font-medium uppercase tracking-[0.26em] text-ink-soft">
+                  PRACTITIONER
+                </p>
+                <p className="mt-4 font-serif text-3xl font-semibold tracking-wider text-ink">
+                  黃歷恒
+                </p>
+                <p className="mt-1 text-xs tracking-[0.22em] text-ink-soft">
+                  ENOCH WONG
+                </p>
+                <div className="my-5 h-[1px] w-10 bg-gold" aria-hidden="true" />
+                <p className="text-sm leading-relaxed text-ink-muted">
+                  香港註冊中醫師
+                  <br />
+                  柔式正骨・理筋調氣
+                </p>
+              </div>
+            )}
           </div>
 
-          <div className="flex flex-col justify-between lg:col-span-7 lg:py-2">
-            <div>
-              <p className="text-xs font-medium tracking-[0.2em] text-ink-soft">
-                關於黃醫師
-              </p>
-              <h2
-                id="about-summary-heading"
-                className="mt-2.5 text-2xl font-semibold text-ink md:text-[2rem]"
-              >
-                {practitioner.nameZh}{' '}
-                <span className="ml-1 text-base font-normal tracking-wider text-ink-soft">
-                  {practitioner.nameEn}
-                </span>
-              </h2>
+          {/* 右邊簡介與 4 項核心資歷 */}
+          <div className="lg:col-span-8">
+            <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-ink-soft">
+              PRACTITIONER PROFILE
+            </p>
+            <h2
+              id="about-summary-heading"
+              className="mt-2.5 font-serif text-2xl font-semibold text-ink md:text-[2.125rem]"
+            >
+              {practitioner.nameZh}
+              <span className="ml-2.5 font-sans text-base font-normal tracking-wider text-ink-soft">
+                {practitioner.nameEn}
+              </span>
+            </h2>
 
-              <p className="mt-4 text-[16.5px] leading-[1.85] text-ink-muted">
-                {practitioner.aboutShortBio}
-              </p>
+            <p className="mt-4 max-w-2xl text-[17px] leading-[1.85] text-ink-muted">
+              {practitioner.aboutShortBio}
+            </p>
 
-              <ul className="mt-7 grid gap-x-8 gap-y-2.5 border-t border-border pt-6 text-[15.5px] text-ink sm:grid-cols-2">
-                {practitioner.credentials.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 leading-relaxed">
-                    <span
-                      className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold"
-                      aria-hidden="true"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <ul className="mt-7 grid gap-x-10 gap-y-3 border-t border-border pt-6 text-[16px] text-ink sm:grid-cols-2">
+              {practitioner.credentials.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 leading-relaxed">
+                  <span
+                    className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold"
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
 
-            <div className="mt-8">
+            <div className="mt-7">
               <Link
                 to="/about/"
-                className="inline-flex items-center gap-1.5 text-[16px] font-medium text-goji hover:text-goji-hover transition-colors"
+                className="inline-flex items-center gap-1.5 text-[15.5px] font-medium text-goji hover:text-goji-hover transition-colors"
               >
-                <span>查看完整師承與背景</span>
+                <span>查看完整師承、武術與運動背景</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>

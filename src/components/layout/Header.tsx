@@ -9,11 +9,21 @@ import { cn } from '@/lib/utils';
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const { pathname } = useLocation();
 
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 24);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -35,28 +45,65 @@ export function Header() {
         跳至主要內容
       </a>
 
-      {/* 實心純白背景，避免滾動時下方文字穿透重影 */}
-      <header className="sticky top-0 z-40 border-b border-border bg-canvas">
-        <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
-          {/* 第一層：對稱置中品牌＋右方預約按鈕 */}
-          <div className="relative flex h-16 items-center justify-between lg:h-[70px] lg:justify-center">
-            <Link
-              to="/"
-              className="flex flex-col lg:items-center lg:text-center"
-              aria-label="黃歷恒中醫師主頁"
+      {/* 實心純白固定頁首，滾動時收窄高度並避免下方文字重影 */}
+      <header
+        className={cn(
+          'sticky top-0 z-40 border-b border-border bg-canvas transition-[box-shadow] duration-150',
+          isScrolled && 'shadow-[0_2px_12px_-6px_rgba(33,25,22,0.12)]',
+        )}
+      >
+        <div
+          className={cn(
+            'mx-auto flex max-w-content items-center justify-between gap-6 px-4 transition-[height] duration-150 sm:px-6 lg:px-8',
+            isScrolled ? 'h-14' : 'h-16 md:h-[68px]',
+          )}
+        >
+          <Link
+            to="/"
+            className="flex shrink-0 flex-col leading-tight"
+            aria-label="黃歷恒中醫師主頁"
+          >
+            <span
+              className={cn(
+                'font-serif font-semibold tracking-[0.08em] text-ink transition-all duration-150',
+                isScrolled ? 'text-lg' : 'text-[19px] sm:text-xl',
+              )}
             >
-              <span className="font-serif text-xl font-semibold tracking-[0.1em] text-ink sm:text-2xl">
-                {siteConfig.siteName}
-              </span>
-              <span className="text-[11px] font-medium tracking-[0.26em] text-ink-soft">
-                {siteConfig.siteNameEn}
-              </span>
-            </Link>
+              {siteConfig.siteName}
+            </span>
+            <span className="text-[10px] font-medium tracking-[0.24em] text-ink-soft">
+              {siteConfig.siteNameEn}
+            </span>
+          </Link>
 
-            <div className="hidden lg:absolute lg:right-0 lg:block">
+          <nav
+            aria-label="主導航"
+            className="hidden items-center gap-6 lg:flex xl:gap-8"
+          >
+            {siteConfig.navItems.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) =>
+                  cn(
+                    'whitespace-nowrap py-1 text-[15px] font-medium tracking-wider transition-colors',
+                    isActive
+                      ? 'text-goji underline decoration-goji/75 decoration-1 underline-offset-[6px]'
+                      : 'text-ink-muted hover:text-ink',
+                  )
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <div className="hidden lg:block">
               <Button
                 to={siteConfig.ctaNav.to}
                 size="md"
+                className={cn(isScrolled && 'min-h-[38px] py-1.5')}
                 onClick={() =>
                   trackEvent('booking_cta_click', {
                     location: 'header_desktop',
@@ -83,29 +130,6 @@ export function Header() {
               )}
             </button>
           </div>
-
-          {/* 第二層：桌面置中簡化主導航 */}
-          <nav
-            aria-label="主導航"
-            className="hidden border-t border-border/70 py-2.5 lg:flex lg:items-center lg:justify-center lg:gap-8"
-          >
-            {siteConfig.navItems.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) =>
-                  cn(
-                    'whitespace-nowrap py-1 text-[15px] font-medium tracking-wider transition-colors',
-                    isActive
-                      ? 'text-goji underline decoration-goji/75 decoration-1 underline-offset-[6px]'
-                      : 'text-ink-muted hover:text-ink',
-                  )
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
         </div>
 
         <MobileNavDrawer

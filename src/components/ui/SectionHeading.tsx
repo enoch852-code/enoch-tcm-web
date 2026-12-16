@@ -13,7 +13,7 @@ export function SectionHeading({
   eyebrow,
   title,
   description,
-  align = 'center',
+  align = 'left',
   headingId,
   className,
 }: SectionHeadingProps) {
@@ -26,13 +26,13 @@ export function SectionHeading({
       )}
     >
       {eyebrow && (
-        <p className="mb-3 text-xs font-medium tracking-[0.2em] text-ink-soft">
+        <p className="mb-2.5 text-[11px] font-medium uppercase tracking-[0.24em] text-ink-soft">
           {eyebrow}
         </p>
       )}
       <h2
         id={headingId}
-        className="font-sans text-[1.625rem] font-semibold leading-snug text-ink md:text-[2rem]"
+        className="font-serif text-[1.75rem] font-semibold leading-snug text-ink md:text-[2.125rem]"
       >
         {title}
       </h2>

@@ -7,7 +7,8 @@ const config: Config = {
       colors: {
         canvas: 'var(--color-bg-primary)',
         rice: 'var(--color-bg-alt)',
-        espresso: 'var(--color-hero-dark)',
+        paper: 'var(--color-bg-paper)',
+        safety: 'var(--color-bg-safety)',
         ink: {
           DEFAULT: 'var(--color-text-primary)',
           muted: 'var(--color-text-secondary)',
@@ -46,7 +47,7 @@ const config: Config = {
         ],
       },
       maxWidth: {
-        content: '68rem',
+        content: '75rem',
         narrow: '48rem',
       },
     },

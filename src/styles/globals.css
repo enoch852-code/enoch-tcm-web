@@ -3,17 +3,18 @@
 @tailwind utilities;
 
 :root {
-  /* 白、靜、準（2026-12-12 定案） */
+  /* 白底暖紙與文氣編輯排版系統 */
   --color-bg-primary: #ffffff;
   --color-bg-alt: #f6f1ea;
-  --color-hero-dark: #211916;
+  --color-bg-paper: #f8f4ed;
+  --color-bg-safety: #fbf4f1;
 
   /* 文字色階 */
   --color-text-primary: #211916;
   --color-text-secondary: #544741;
   --color-text-tertiary: #73645d;
 
-  /* 沉穩杞子紅（僅用於預約按鈕與極少量重點） */
+  /* 沉穩磚紅（預約按鈕、極少量重點、醫療警示） */
   --color-accent: #7e3327;
   --color-accent-hover: #65271d;
   --color-accent-tint: rgba(126, 51, 39, 0.06);
@@ -39,19 +40,20 @@
     font-family:
       'Noto Sans TC', 'PingFang HK', 'PingFang TC', 'Microsoft JhengHei',
       -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 1.0625rem; /* 17px 舒適閱讀字號 */
+    font-size: 1.0625rem;
     line-height: 1.85;
     letter-spacing: 0.015em;
   }
 
-  /* 只限主標題使用宋體；其餘標題與正文統一無襯線 */
-  h1 {
+  /* 統一編輯氣質：H1、H2 使用宋體，H3 及正文使用無襯線 */
+  h1,
+  h2 {
     font-family:
       'Noto Serif TC', 'Songti TC', 'PMingLiU', 'PingFang HK', serif;
+    color: var(--color-text-primary);
     letter-spacing: 0.02em;
   }
 
-  h2,
   h3,
   h4 {
     font-family:
@@ -59,6 +61,10 @@
       sans-serif;
     color: var(--color-text-primary);
     letter-spacing: 0.015em;
+  }
+
+  [id] {
+    scroll-margin-top: 5.5rem;
   }
 
   :focus-visible {
