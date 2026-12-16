@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* 白、靜、準（2026-12-12 定案） */
+  --color-bg-primary: #ffffff;
+  --color-bg-alt: #f6f1ea;
+  --color-hero-dark: #211916;
+
+  /* 文字色階 */
+  --color-text-primary: #211916;
+  --color-text-secondary: #544741;
+  --color-text-tertiary: #73645d;
+
+  /* 沉穩杞子紅（僅用於預約按鈕與極少量重點） */
+  --color-accent: #7e3327;
+  --color-accent-hover: #65271d;
+  --color-accent-tint: rgba(126, 51, 39, 0.06);
+
+  /* 啞金幼線 */
+  --color-gold: #b99b6b;
+  --color-gold-muted: rgba(185, 155, 107, 0.3);
+
+  /* 細框線與分隔 */
+  --color-border: rgba(185, 155, 107, 0.36);
+  --color-border-strong: rgba(33, 25, 22, 0.14);
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family:
+      'Noto Sans TC', 'PingFang HK', 'PingFang TC', 'Microsoft JhengHei',
+      -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1.0625rem; /* 17px 舒適閱讀字號 */
+    line-height: 1.85;
+    letter-spacing: 0.015em;
+  }
+
+  /* 只限主標題使用宋體；其餘標題與正文統一無襯線 */
+  h1 {
+    font-family:
+      'Noto Serif TC', 'Songti TC', 'PMingLiU', 'PingFang HK', serif;
+    letter-spacing: 0.02em;
+  }
+
+  h2,
+  h3,
+  h4 {
+    font-family:
+      'Noto Sans TC', 'PingFang HK', 'PingFang TC', 'Microsoft JhengHei',
+      sans-serif;
+    color: var(--color-text-primary);
+    letter-spacing: 0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+}
+
+.hairline-divider {
+  height: 1px;
+  background-color: var(--color-border);
+}

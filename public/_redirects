@@ -1,0 +1,11 @@
+# 舊 WordPress 網址 301 Redirects（適用於 Cloudflare Pages / Netlify）
+# 同步參考 scripts/wp-redirects.json
+
+/page/ /pain/ 301
+/page /pain/ 301
+/about-us/ /about/ 301
+/our-team/ /about/ 301
+/%E5%B0%88%E7%A7%91%E6%B2%BB%E7%99%82/ /pain/ 301
+/%E5%B0%88%E7%A7%91%E6%B2%BB%E7%99%82 /pain/ 301
+/%E9%97%9C%E6%96%BC%E6%88%91%E5%80%91/ /about/ 301
+/%E9%97%9C%E6%96%BC%E6%88%91%E5%80%91 /about/ 301

@@ -1,0 +1,47 @@
+{
+  "description": "舊 WordPress 網址 301 永久轉址對照表（請按實際舊站 Search Console 網址增補）",
+  "redirects": [
+    {
+      "from": "/page/",
+      "to": "/pain/",
+      "status": 301,
+      "note": "舊 WordPress 專科治療頁面轉址至痛症範疇頁"
+    },
+    {
+      "from": "/page",
+      "to": "/pain/",
+      "status": 301,
+      "note": "無結尾斜線版本"
+    },
+    {
+      "from": "/專科治療/",
+      "to": "/pain/",
+      "status": 301,
+      "note": "中文路徑版本（須注意實際主機 URL encode 處理）"
+    },
+    {
+      "from": "/關於我們/",
+      "to": "/about/",
+      "status": 301,
+      "note": "舊關於頁面轉址至個人關於黃醫師頁"
+    },
+    {
+      "from": "/關於我們",
+      "to": "/about/",
+      "status": 301,
+      "note": "無結尾斜線版本"
+    },
+    {
+      "from": "/about-us/",
+      "to": "/about/",
+      "status": 301,
+      "note": "常見 WordPress 英文關於頁 slug"
+    },
+    {
+      "from": "/our-team/",
+      "to": "/about/",
+      "status": 301,
+      "note": "舊模板「我們的團隊」頁面轉址"
+    }
+  ]
+}
