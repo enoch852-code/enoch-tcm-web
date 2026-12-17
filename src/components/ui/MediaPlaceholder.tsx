@@ -4,6 +4,7 @@ import { cn, withBasePath } from '@/lib/utils';
 export interface MediaPlaceholderProps {
   asset: Pick<MediaAssetSpec, 'src' | 'alt' | 'aspectRatio' | 'status'>;
   className?: string;
+  imgClassName?: string;
   priority?: boolean;
 }
 
@@ -20,6 +21,7 @@ const ratioClass: Record<MediaAssetSpec['aspectRatio'], string> = {
 export function MediaPlaceholder({
   asset,
   className,
+  imgClassName,
   priority = false,
 }: MediaPlaceholderProps) {
   if (asset.status !== 'ready') {
@@ -33,7 +35,11 @@ export function MediaPlaceholder({
         alt={asset.alt}
         loading={priority ? 'eager' : 'lazy'}
         decoding="async"
-        className={cn('h-full w-full object-cover', ratioClass[asset.aspectRatio])}
+        className={cn(
+          'h-full w-full object-cover object-top',
+          ratioClass[asset.aspectRatio],
+          imgClassName,
+        )}
       />
     </figure>
   );

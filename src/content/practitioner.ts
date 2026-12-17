@@ -55,7 +55,7 @@ export const practitioner: PractitionerProfile = {
     alt: '黃歷恒中醫師專業半身像',
     caption: '黃歷恒中醫師',
     aspectRatio: '4/5',
-    status: 'placeholder',
+    status: 'ready',
   },
   cityMethod: {
     eyebrow: 'THE METHOD',

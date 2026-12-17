@@ -4,8 +4,6 @@ import { MediaPlaceholder } from '@/components/ui/MediaPlaceholder';
 import { practitioner } from '@/content/practitioner';
 
 export function AboutSummary() {
-  const hasPortrait = practitioner.heroPortrait.status === 'ready';
-
   return (
     <section
       aria-labelledby="about-summary-heading"
@@ -13,35 +11,16 @@ export function AboutSummary() {
     >
       <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* 左邊相位：未有真人相前以細面積排版名牌代替大米色空框 */}
+          {/* 左欄真人半身相（手機版收斂寬度以免過大遮擋閱讀） */}
           <div className="lg:col-span-4">
-            {hasPortrait ? (
-              <MediaPlaceholder
-                asset={practitioner.heroPortrait}
-                className="mx-auto max-w-[320px] lg:max-w-none"
-              />
-            ) : (
-              <div className="mx-auto max-w-[290px] border-t-2 border-t-goji bg-canvas px-7 py-8 shadow-[0_8px_28px_-16px_rgba(33,25,22,0.12)] lg:mx-0">
-                <p className="text-[10.5px] font-medium uppercase tracking-[0.26em] text-ink-soft">
-                  PRACTITIONER
-                </p>
-                <p className="mt-4 font-serif text-3xl font-semibold tracking-wider text-ink">
-                  黃歷恒
-                </p>
-                <p className="mt-1 text-xs tracking-[0.22em] text-ink-soft">
-                  ENOCH WONG
-                </p>
-                <div className="my-5 h-[1px] w-10 bg-gold" aria-hidden="true" />
-                <p className="text-sm leading-relaxed text-ink-muted">
-                  香港註冊中醫師
-                  <br />
-                  柔式正骨・理筋調氣
-                </p>
-              </div>
-            )}
+            <MediaPlaceholder
+              asset={practitioner.heroPortrait}
+              priority
+              className="mx-auto w-full max-w-[260px] border border-border/80 bg-canvas shadow-[0_14px_34px_-18px_rgba(33,25,22,0.18)] sm:max-w-[300px] lg:mx-0 lg:max-w-[340px]"
+            />
           </div>
 
-          {/* 右邊簡介與 4 項核心資歷 */}
+          {/* 右欄簡介與 4 項核心資歷 */}
           <div className="lg:col-span-8">
             <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-ink-soft">
               PRACTITIONER PROFILE

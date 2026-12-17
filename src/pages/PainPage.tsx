@@ -1,13 +1,17 @@
-import { AlertTriangle } from 'lucide-react';
+import { AlertTriangle, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Breadcrumb } from '@/components/layout/Breadcrumb';
 import { BookingCTA } from '@/components/sections/BookingCTA';
 import { ArticleCard } from '@/components/ui/ArticleCard';
+import { Button } from '@/components/ui/Button';
 import { FAQAccordion } from '@/components/ui/FAQAccordion';
 import { MediaPlaceholder } from '@/components/ui/MediaPlaceholder';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { getArticlesByCondition } from '@/content/articles';
 import { painDetailContent } from '@/content/conditions';
 import { faqByCondition } from '@/content/faq';
+import { siteConfig } from '@/content/site';
+import { trackEvent } from '@/lib/analytics';
 import { getSEOMetaForPath, usePageSEO } from '@/lib/seo';
 
 export function PainPage() {
@@ -56,10 +60,53 @@ export function PainPage() {
               </p>
               <div className="my-6 h-[1px] w-14 bg-gold" aria-hidden="true" />
 
+              <dl className="space-y-3 border-l-2 border-l-gold/70 pl-4 text-[15px] leading-relaxed">
+                <div>
+                  <dt className="font-semibold text-ink">三層評估</dt>
+                  <dd className="text-ink-muted">
+                    筋骨動作負荷 · 經絡氣血 · 臟腑生活內因
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-ink">核心工具</dt>
+                  <dd className="text-ink-muted">
+                    柔式正骨 · 理筋筋膜 · 針灸 · 中藥與負荷調整
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-ink">跟進重點</dt>
+                  <dd className="text-ink-muted">
+                    活動幅度 · 力量耐受 · 重返日常與訓練表現
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="mt-7 flex flex-wrap items-center gap-4">
+                <Button
+                  to={siteConfig.clinic.bookingHref}
+                  size="md"
+                  onClick={() =>
+                    trackEvent('booking_cta_click', {
+                      location: 'pain_hero',
+                      target_path: siteConfig.clinic.bookingHref,
+                    })
+                  }
+                >
+                  預約痛症評估
+                </Button>
+                <Link
+                  to="/method/"
+                  className="inline-flex items-center gap-1.5 text-[15px] font-medium text-goji hover:text-goji-hover transition-colors"
+                >
+                  <span>了解診症方法</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+
               <MediaPlaceholder
                 asset={assessmentImage}
                 priority
-                className="mt-6 max-w-md"
+                className="mt-7 max-w-md"
               />
             </div>
 

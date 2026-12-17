@@ -1,38 +1,8 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { practitioner } from '@/content/practitioner';
-
-function StepSymbol({ index }: { index: number }) {
-  if (index === 0) {
-    return (
-      <svg className="h-6 w-6 text-ink" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <path d="M7 26V8M25 26V8M5 13H27M11 26V13M21 26V13" stroke="currentColor" strokeWidth="1.35" />
-      </svg>
-    );
-  }
-  if (index === 1) {
-    return (
-      <svg className="h-6 w-6 text-ink" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <path d="M4 16H28M12 9L19 16L12 23" stroke="currentColor" strokeWidth="1.35" />
-      </svg>
-    );
-  }
-  if (index === 2) {
-    return (
-      <svg className="h-6 w-6 text-ink" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <circle cx="16" cy="16" r="9.5" stroke="currentColor" strokeWidth="1.35" />
-        <circle cx="16" cy="16" r="2.75" fill="#7E3327" />
-      </svg>
-    );
-  }
-  return (
-    <svg className="h-6 w-6 text-ink" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <rect x="6" y="6" width="20" height="20" stroke="currentColor" strokeWidth="1.35" />
-      <path d="M6 16H26M16 6V26" stroke="#B99B6B" strokeWidth="1.2" />
-    </svg>
-  );
-}
+import { cn } from '@/lib/utils';
 
 export function MethodLayers() {
   const { cityMethod } = practitioner;
@@ -50,39 +20,71 @@ export function MethodLayers() {
           align="center"
         />
 
+        {/* 編號道路圖：放大雙環節點＋宋體步驟編號＋金線流向指示 */}
         <div className="relative mt-14">
+          {/* 桌面橫向主道路線 */}
           <div
-            className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-6 hidden h-[1px] bg-gold lg:block"
+            className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-8 hidden h-[1px] bg-gold lg:block"
             aria-hidden="true"
           />
+          {/* 手機直向主道路線 */}
           <div
-            className="pointer-events-none absolute bottom-10 left-6 top-6 w-[1px] bg-gold lg:hidden"
+            className="pointer-events-none absolute bottom-12 left-7 top-7 w-[1px] bg-gold lg:hidden"
             aria-hidden="true"
           />
 
           <ol className="grid gap-10 lg:grid-cols-4 lg:gap-8">
-            {cityMethod.steps.map((step, idx) => (
-              <li
-                key={step.stepNumber}
-                className="relative pl-16 lg:flex lg:flex-col lg:items-center lg:pl-0 lg:text-center"
-              >
-                <div className="absolute left-0 top-0 flex h-12 w-12 items-center justify-center rounded-full border border-gold bg-canvas lg:static lg:mb-5">
-                  <StepSymbol index={idx} />
-                </div>
+            {cityMethod.steps.map((step, idx) => {
+              const isFinalStep = idx === cityMethod.steps.length - 1;
+              return (
+                <li
+                  key={step.stepNumber}
+                  className="relative pl-[4.75rem] lg:flex lg:flex-col lg:items-center lg:pl-0 lg:text-center"
+                >
+                  {/* 桌面步驟之間道路箭頭 */}
+                  {!isFinalStep && (
+                    <span
+                      className="pointer-events-none absolute -right-4 top-[1.35rem] z-10 hidden h-5 w-5 items-center justify-center bg-canvas text-gold lg:flex"
+                      aria-hidden="true"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </span>
+                  )}
 
-                <span className="text-xs font-semibold tracking-[0.2em] text-goji">
-                  {step.stepNumber} ・ {step.cityStage}
-                </span>
+                  {/* 編號道路節點 */}
+                  <div
+                    className={cn(
+                      'absolute left-0 top-0 flex h-14 w-14 items-center justify-center rounded-full border p-1 bg-canvas lg:static lg:mb-6 lg:h-16 lg:w-16',
+                      isFinalStep ? 'border-goji/70' : 'border-gold',
+                    )}
+                    aria-hidden="true"
+                  >
+                    <div
+                      className={cn(
+                        'flex h-full w-full items-center justify-center rounded-full border font-serif text-lg font-semibold tracking-wider lg:text-xl',
+                        isFinalStep
+                          ? 'border-goji/30 bg-goji-tint text-goji'
+                          : 'border-gold/40 bg-paper text-ink',
+                      )}
+                    >
+                      {step.stepNumber}
+                    </div>
+                  </div>
 
-                <h3 className="mt-2 text-lg font-semibold text-ink">
-                  {step.tcmAction}
-                </h3>
+                  <span className="text-xs font-semibold tracking-[0.2em] text-goji">
+                    {step.cityStage}
+                  </span>
 
-                <p className="mt-2 text-[16px] leading-[1.8] text-ink-muted">
-                  {step.summary}
-                </p>
-              </li>
-            ))}
+                  <h3 className="mt-1.5 text-[19px] font-semibold text-ink">
+                    {step.tcmAction}
+                  </h3>
+
+                  <p className="mt-2.5 text-[16px] leading-[1.8] text-ink-muted">
+                    {step.summary}
+                  </p>
+                </li>
+              );
+            })}
           </ol>
         </div>
 
