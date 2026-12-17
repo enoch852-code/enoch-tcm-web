@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from '@/app/Layout';
 import { AboutPage } from '@/pages/AboutPage';
 import { ArticlePage } from '@/pages/ArticlePage';
@@ -35,6 +35,14 @@ export function App() {
         <Route path="/articles/:slug/" element={<ArticlePage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/contact/" element={<ContactPage />} />
+
+        {/* 舊 WordPress 路徑 SPA 跳轉兜底 */}
+        <Route path="/page/*" element={<Navigate to="/pain/" replace />} />
+        <Route path="/專科治療/*" element={<Navigate to="/pain/" replace />} />
+        <Route path="/關於我們/*" element={<Navigate to="/about/" replace />} />
+        <Route path="/about-us/*" element={<Navigate to="/about/" replace />} />
+        <Route path="/our-team/*" element={<Navigate to="/about/" replace />} />
+
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Layout>

@@ -39,10 +39,7 @@ export interface SiteConfig {
 
 const basePath = getNormalizedBasePath();
 const siteOrigin =
-  import.meta.env.VITE_SITE_ORIGIN ||
-  (basePath === '/'
-    ? 'https://enochwongtcm.com'
-    : 'https://enoch852-code.github.io');
+  import.meta.env.VITE_SITE_ORIGIN || 'https://enochwongtcm.com';
 const computedSiteUrl = `${siteOrigin.replace(/\/$/, '')}${
   basePath === '/' ? '' : basePath.replace(/\/$/, '')
 }`;

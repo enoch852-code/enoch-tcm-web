@@ -33,10 +33,8 @@ jobs:
 
       - name: Build & prerender static site
         env:
-          # 部署至 GitHub Pages 子路徑使用 /enoch-tcm-web/
-          # 將來切換自訂域名 enochwongtcm.com 時改為 '/' 並配合 public/CNAME
-          VITE_BASE_PATH: /enoch-tcm-web/
-          VITE_SITE_ORIGIN: https://enoch852-code.github.io
+          VITE_BASE_PATH: /
+          VITE_SITE_ORIGIN: https://enochwongtcm.com
         run: npm run build
 
       - name: Setup Pages

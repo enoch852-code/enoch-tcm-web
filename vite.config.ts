@@ -5,9 +5,9 @@ import { defineConfig } from 'vite';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// GitHub Pages 子路徑預設為 /enoch-tcm-web/
-// 將來切換至自訂域名 enochwongtcm.com 時，改為 '/'（或設環境變量 VITE_BASE_PATH=/）
-const basePath = process.env.VITE_BASE_PATH || '/enoch-tcm-web/';
+// 正式自訂網域 enochwongtcm.com 預設使用根路徑 '/'
+// 如需臨時部署子路徑，可透過環境變量 VITE_BASE_PATH 覆寫
+const basePath = process.env.VITE_BASE_PATH || '/';
 
 export default defineConfig(({ isSsrBuild }) => ({
   base: basePath,
